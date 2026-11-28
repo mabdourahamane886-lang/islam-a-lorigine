@@ -3,6 +3,7 @@ import "./globals.css";
 import "./refonte.css";
 import "./refonte-extra.css";
 import "./premium.css";
+import "./application-shell.css";
 import MobileNav from "./components/mobile-nav";
 import SiteHeader from "./components/site-header";
 import PwaRegistration from "./components/pwa-registration";

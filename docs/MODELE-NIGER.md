@@ -1,0 +1,2 @@
+# Adaptation du modèle Le Niger et ses Merveilles
+Référence : app/application/page.tsx, components/site/header.tsx et app/application/[section]/page.tsx du dépôt Niger. Adaptation : accueil application, recherche en premier, menu, publications, assistant, favoris, profil et paramètres. Aucun contenu, identifiant ou base de données Niger n'est réutilisé. Les publications sont un répertoire de ressources existantes, pas un fil dynamique. L'authentification, administration, moteur IA, stockage, carte et interactions sociales nécessitent encore un backend propre.

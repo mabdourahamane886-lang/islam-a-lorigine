@@ -1,0 +1,1 @@
+export {default} from "../islam-ia/page";

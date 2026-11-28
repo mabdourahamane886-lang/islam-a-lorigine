@@ -1,5 +1,5 @@
-const CACHE="iao-public-v2";
-const pages=new Set(["/","/coran","/hadiths","/tafsir","/fiqh","/sira","/apprentissage","/bibliotheque","/encyclopedie-savants","/nahwu","/tajwid","/apprentissage/huruf","/apprentissage/lecture","/apprentissage/sarf","/sciences-islamiques","/lieux-merveilles","/a-propos"]);
+const CACHE="iao-public-v3";
+const pages=new Set(["/application","/publications","/recherche","/","/coran","/hadiths","/tafsir","/fiqh","/sira","/apprentissage","/bibliotheque","/encyclopedie-savants","/nahwu","/tajwid","/apprentissage/huruf","/apprentissage/lecture","/apprentissage/sarf","/sciences-islamiques","/lieux-merveilles","/a-propos"]);
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(["/offline.html","/logo-mark.svg"])))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("iao-public-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",event=>{

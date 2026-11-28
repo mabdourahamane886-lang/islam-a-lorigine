@@ -1,0 +1,2 @@
+import IslamicLibrary from "../components/islamic-library";
+export default function Page(){return <main className="container v3-home"><h1>Recherche documentaire</h1><IslamicLibrary mode="search"/></main>}
