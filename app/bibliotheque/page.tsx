@@ -1,0 +1,4 @@
+import type {Metadata} from "next";
+import IslamicLibrary from "../components/islamic-library";
+export const metadata:Metadata={title:"Bibliothèque numérique",description:"Recherche dans les ressources islamiques."};
+export default function Page(){return <main className="container v2-library"><h1>Bibliothèque numérique <span lang="ar" dir="rtl">المكتبة الرقمية</span></h1><IslamicLibrary mode="search"/><div className="v2-library-links">{[["/coran","Coran"],["/hadiths","Hadiths"],["/tafsir","Tafsir"],["/fiqh","Fiqh"],["/encyclopedie-savants","Savants"]].map(([url,label])=><a key={url} href={url}>{label}</a>)}</div></main>}

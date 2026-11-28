@@ -1,0 +1,6 @@
+"use client";
+import Link from "next/link";
+import {usePathname} from "next/navigation";
+import {useEffect,useState} from "react";
+const items=[["/","Accueil","الرئيسية","M3 10 12 3l9 7v10h-6v-6H9v6H3z"],["/coran","Coran","القرآن","M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z"],["/apprentissage","Académie","الأكاديمية","M2 9l10-5 10 5-10 5z M6 12v5l6 3 6-3v-5"],["/bibliotheque","Livres","المكتبة","M4 4h4v16H4z M10 4h4v16h-4z M16 5l4-1 3 15-4 1z"]];
+export default function MobileNav(){const path=usePathname();const [ar,setAr]=useState(false);useEffect(()=>{const sync=()=>setAr(document.documentElement.lang==="ar");sync();window.addEventListener("site-language-change",sync);return()=>window.removeEventListener("site-language-change",sync)},[]);return <nav className="v2-mobile-nav" aria-label={ar?"التنقل":"Navigation mobile"}>{items.map(([href,fr,a,d])=>{const active=href==="/"?path==="/":path.startsWith(href);return <Link key={href} href={href} aria-current={active?"page":undefined}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d={d}/></svg><span>{ar?a:fr}</span></Link>})}</nav>}

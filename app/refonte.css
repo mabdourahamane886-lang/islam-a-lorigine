@@ -1,0 +1,28 @@
+
+.v2-home{background:#fff;color:#17372c}
+.v2-home .hero{min-height:420px;max-height:none}
+.v2-home .hero-content{padding-block:60px}
+.v2-home .hero h1{font-size:clamp(2.2rem,5vw,4.4rem);letter-spacing:-1px}
+.v2-home .section{padding:48px 0}
+.v2-home .section-heading h2{color:#17372c}
+.v2-home .section-heading>p:last-child{color:#52675e}
+.v2-home .section-heading .eyebrow{color:#19684e}
+.v2-home .feature-card{background:#fff;border:1px solid #dce6e0;border-radius:16px;min-height:190px;box-shadow:0 3px 14px #153b2910}
+.v2-home .feature-card h3,.v2-home .feature-icon,.v2-home .card-link{color:#145c46}
+.v2-home .feature-card p{color:#52675e}
+.v2-home .community-inner{background:#f3f7f4;border:1px solid #dce6e0}
+.v2-home .community-inner p{color:#52675e}
+.v2-home .community-inner .eyebrow{color:#19684e}
+.v2-search{display:grid;gap:8px;margin:0 0 22px;max-width:660px}
+.v2-search label{font-weight:700}
+.v2-search input{font:inherit;width:100%;min-height:48px;padding:10px 14px;border:1px solid #b8c9bf;border-radius:12px;background:white;color:#17372c}
+.v2-search p{margin:0;font-size:.85rem;color:#52675e}
+.v2-library{padding-block:40px;min-height:65vh}
+.v2-library h1 span{display:block;font-family:Amiri,serif;font-size:.75em}
+.v2-library-links{display:flex;flex-wrap:wrap;gap:10px}
+.v2-library-links a{border:1px solid var(--line);padding:10px 18px;border-radius:12px}
+.v2-mobile-nav{display:none}
+:focus-visible{outline:3px solid #27896a;outline-offset:3px}
+@media(max-width:700px){body{padding-bottom:calc(69px + env(safe-area-inset-bottom))}.v2-home .hero{min-height:340px}.v2-home .hero-content{padding-block:38px}.v2-home .section{padding:30px 0}.v2-home .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v2-home .feature-card{padding:14px;min-height:0}.v2-home .feature-card h3{font-size:1rem}.v2-home .feature-card p{font-size:.82rem}.v2-mobile-nav{position:fixed;z-index:40;bottom:0;inset-inline:0;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce6e0;color:#52675e}.v2-mobile-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.72rem;min-height:48px}.v2-mobile-nav a[aria-current=page]{color:#145c46;font-weight:800}.v2-home .hero-caption{font-size:.57rem}}
+@media(max-width:350px){.v2-home .feature-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.v2-home *{transition:none!important;scroll-behavior:auto!important}}
