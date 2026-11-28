@@ -1,0 +1,2 @@
+# Refonte V3
+Fondateur : Abdourahamane Mohamed Bickri. Accueil compact inspiré des applications de connaissance, navigation en cinq espaces, date hégirienne calculée, recherche de rubriques, accès documentaire et interface Islam IA. Le moteur IA, les horaires de prière, les publications dynamiques, la synchronisation des comptes et les paiements ne sont pas encore opérationnels. Les écrans existants de lecture et bibliothèque sont conservés. Les tests de compilation et appareils restent obligatoires.

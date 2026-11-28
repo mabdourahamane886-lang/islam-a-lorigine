@@ -16,68 +16,18 @@ const cards = [
   { href: "/a-propos", icon: "✦", fr: "À propos", ar: "من نحن", desc: "Comprendre la mission du projet et contacter son équipe.", descAr: "تعرّف على رسالة المشروع وتواصل مع فريقه." }
 ];
 
-export default function HomePage() {
-  const [arabic, setArabic] = useState(false);
-  const [query, setQuery] = useState("");
-  const filtered = cards.filter(card => [card.fr,card.ar,card.desc,card.descAr].join(" ").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().includes(query.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim()));
-  useEffect(() => { setArabic(document.documentElement.lang === "ar"); const sync = (event: Event) => setArabic((event as CustomEvent<{ arabic: boolean }>).detail.arabic); window.addEventListener("site-language-change", sync); return () => window.removeEventListener("site-language-change", sync); }, []);
-  const title = arabic ? "الإسلام في الأصل" : "L’Islam à l’Origine";
-  const intro = arabic ? "العودة إلى المصادر، فهم الإسلام، ونقل العلم بأمانة." : "Revenir aux sources, comprendre l’Islam, transmettre avec connaissance.";
-  function toggleArabic() { const next = !arabic; setArabic(next); document.documentElement.lang = next ? "ar" : "fr"; document.documentElement.dir = next ? "rtl" : "ltr"; document.body.classList.toggle("arabic-mode", next); window.dispatchEvent(new CustomEvent("site-language-change", { detail: { arabic: next } })); }
-  return (
-    <main className="v2-home" id="main-content">
-      <section className="hero">
-        <div className="hero-image" role="img" aria-label="La Kaaba dans la Mosquée sacrée de La Mecque" />
-        <div className="hero-shade" />
-        <div className="container hero-content">
-          <p className="eyebrow">{arabic ? "منصة معرفية إسلامية" : "Plateforme de connaissance islamique"}</p>
-          <p className="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-          <h1>{title}</h1>
-          <p className="hero-lead">{intro}</p>
-          <div className="hero-actions">
-            <a className="button button-gold" href="/coran">{arabic ? "ابدأ الاستكشاف" : "Commencer à explorer"}</a>
-            <a className="button button-ghost" href="/lieux-merveilles">{arabic ? "اكتشف الأماكن" : "Découvrir les lieux"}</a>
-          </div>
-          <button className="hero-language" onClick={toggleArabic}>{arabic ? "Afficher en français" : "العربية"}</button>
-        </div>
-        <div className="hero-caption">{arabic ? "الكعبة المشرفة — المسجد الحرام، مكة · الصورة: ويكيميديا كومنز" : "La Kaaba — Masjid al-Haram, Makkah · Photo : Wikimedia Commons / Shahin Olakara (CC BY 2.0)"}</div>
-      </section>
-
-      <section className="section" id="explorer">
-        <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">{arabic ? "مسارات المعرفة" : "Parcours de connaissance"}</p>
-            <h2>{arabic ? "اكتشف وتعلّم" : "Explorer et apprendre"}</h2>
-            <p>{arabic ? "أبواب منظمة للتعلم والبحث والتأمل." : "Des espaces organisés pour apprendre, rechercher et approfondir."}</p>
-          </div>
-          <div className="v2-search"><label htmlFor="module-search">{arabic ? "ابحث في الأقسام" : "Rechercher une rubrique"}</label><input id="module-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={arabic ? "القرآن، الحديث، التفسير…" : "Coran, hadiths, tafsir…"} /><p role="status">{filtered.length} {arabic ? "نتائج" : "rubriques"}</p></div>
-          <div className="feature-grid">
-            {filtered.map(card => <a className="feature-card" href={card.href} key={card.href}>
-              <span className="feature-icon">{card.icon}</span>
-              <h3>{arabic ? card.ar : card.fr}</h3>
-              <p>{arabic ? card.descAr : card.desc}</p>
-              <span className="card-link">{arabic ? "اكتشف المزيد ←" : "Découvrir la page →"}</span>
-            </a>)}
-          </div>
-          {filtered.length === 0 && <p>{arabic ? "لا توجد نتائج" : "Aucune rubrique trouvée."}</p>}
-        </div>
-      </section>
-
-      <section className="section documentary-search"><div className="container"><IslamicLibrary mode="search" /></div></section>
-
-      <section className="quote-section">
-        <div className="container quote-inner">
-          <p className="eyebrow">{arabic ? "منهجنا" : "Notre engagement"}</p>
-          <h2>{arabic ? "العلم أمانة" : "La connaissance est une responsabilité."}</h2>
-          <p>{arabic ? "نحرص على ذكر المراجع والتمييز بين النص الشرعي والمعلومة التاريخية." : "Nous nous engageons à citer les références et à distinguer les textes religieux des informations historiques."}</p>
-        </div>
-      </section>
-      <section className="section community-section">
-        <div className="container community-inner">
-          <div><p className="eyebrow">{arabic ? "مجتمعنا" : "Notre communauté"}</p><h2>{arabic ? "انضم إلى مجتمعنا" : "Rejoignez notre communauté"}</h2><p>{arabic ? "تابع المنشورات والتذكيرات والمواد التعليمية." : "Suivez les publications, rappels et ressources éducatives."}</p></div>
-          <a className="button button-gold" href="https://whatsapp.com/channel/0029Vb896yMEQIatlW8t6G0o" target="_blank" rel="noreferrer">WhatsApp ↗</a>
-        </div>
-      </section>
-    </main>
-  );
+export default function HomePage(){
+ const [ar,setAr]=useState(false);const [q,setQ]=useState("");const [date,setDate]=useState("");
+ useEffect(()=>{const sync=()=>{const a=document.documentElement.lang==="ar";setAr(a);setDate(new Intl.DateTimeFormat(a?"ar":"fr",{calendar:"islamic-civil",day:"numeric",month:"long",year:"numeric"}).format(new Date()))};sync();window.addEventListener("site-language-change",sync);return()=>window.removeEventListener("site-language-change",sync)},[]);
+ const normalize=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+ const results=cards.filter(c=>normalize([c.fr,c.ar,c.desc,c.descAr].join(" ")).includes(normalize(q.trim())));
+ return <main className="v3-home container" id="main-content">
+ <section className="v3-welcome"><div><p className="v3-kicker">{ar?"منصة المعرفة الإسلامية":"Votre espace de connaissance"}</p><h1 lang="ar">السلام عليكم</h1><p>{ar?"العودة إلى المصادر والتعلم بأمانة":"Revenir aux sources, apprendre chaque jour."}</p><small>{date} {ar?"· تاريخ حسابي":"· date calculée"}</small></div><img src="/logo-mark.svg" alt="" width="110" height="110"/></section>
+ <div className="v3-search"><label htmlFor="v3-search">{ar?"البحث في الأقسام":"Rechercher dans les rubriques"}</label><input id="v3-search" type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder={ar?"القرآن، الحديث، التفسير…":"Coran, hadiths, tafsir…"}/></div>
+ {!q&&<div className="v3-quick"><a href="/coran"><strong>{ar?"القرآن الكريم":"Lire le Coran"}</strong><span>{ar?"قراءة واستماع":"Lecture et récitations"}</span></a><a href="/islam-ia"><strong>Islam IA</strong><span>{ar?"البحث في المصادر":"Assistant documentaire"}</span></a></div>}
+ <section><div className="v3-title"><h2>{ar?"أقسام المعرفة":"Explorer"}</h2><span role="status">{results.length}</span></div><div className="v3-grid">{results.map(c=><a key={c.href} href={c.href}><span className="v3-symbol" aria-hidden="true">{c.icon}</span><strong>{ar?c.ar:c.fr}</strong><small>{ar?c.descAr:c.desc}</small></a>)}</div>{!results.length&&<p>{ar?"لا نتائج":"Aucune rubrique trouvée."}</p>}</section>
+ <section className="v3-study"><div><h2>{ar?"أكاديمية التعلم":"Votre parcours d’apprentissage"}</h2><p>{ar?"الحروف والقراءة والتجويد":"Alphabet arabe, lecture, tajwid et grammaire."}</p></div><a href="/apprentissage">{ar?"ابدأ":"Ouvrir l’académie"}</a></section>
+ <section><h2>{ar?"البحث في المصادر":"Recherche documentaire"}</h2><IslamicLibrary mode="search"/></section>
+ <p className="v3-credit">Abdourahamane Mohamed Bickri · {ar?"المؤسس":"Fondateur"}</p>
+ </main>
 }
