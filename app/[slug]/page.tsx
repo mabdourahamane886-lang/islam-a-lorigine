@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ContentPage from "../components/content-page";
 
-const slugs = ["coran", "hadiths", "sira", "sciences-islamiques", "lieux-merveilles", "a-propos", "fiqh", "nahwu"];
+const slugs = ["hadiths", "sira", "sciences-islamiques", "lieux-merveilles", "a-propos"];
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return slugs.map(slug => ({ slug }));

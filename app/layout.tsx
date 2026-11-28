@@ -4,12 +4,15 @@ import "./refonte.css";
 import "./refonte-extra.css";
 import MobileNav from "./components/mobile-nav";
 import SiteHeader from "./components/site-header";
+import PwaRegistration from "./components/pwa-registration";
 
 export const metadata: Metadata = {
   title: {
     default: "L’Islam à l’Origine — Revenir aux sources",
     template: "%s | L’Islam à l’Origine"
   },
+  authors: [{name:"Abdourahamane Mohamed Bickri"}],
+  creator: "Abdourahamane Mohamed Bickri",
   description: "Bibliothèque islamique bilingue : Coran, récitation audio, hadiths référencés, Sîra, sciences islamiques et patrimoine historique.",
   metadataBase: new URL("https://islam-a-lorigine.bickriservice-agency.workers.dev"),
   manifest: "/manifest.webmanifest",
@@ -34,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fr" dir="ltr">
       <body>
+        <PwaRegistration />
         <SiteHeader />
         {children}
         <footer className="site-footer">
@@ -45,7 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="footer-links">
               <a href="/apprentissage">Académie</a><a href="/coran">Coran</a><a href="/hadiths">Hadiths</a><a href="/tajwid">Tajwid</a><a href="/fiqh">Fiqh</a><a href="/nahwu">Nahwu</a><a href="/apprentissage/sarf">Sarf</a><a href="/tafsir">Tafsir</a><a href="/sira">Sîra</a><a href="/encyclopedie-savants">Savants</a><a href="/lieux-merveilles">Patrimoine</a>
             </div>
-            <small>© {new Date().getFullYear()} L’Islam à l’Origine. Les contenus doivent être vérifiés et référencés.</small>
+            <small>© {new Date().getFullYear()} L’Islam à l’Origine. Fondé et conçu par Abdourahamane Mohamed Bickri. Les contenus doivent être vérifiés et référencés.</small>
           </div>
         </footer>
         <MobileNav />
