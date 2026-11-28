@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import IslamicLibrary from "./islamic-library";
 
 const cards = [
+  { href: "/bibliotheque", icon: "▤", fr: "Bibliothèque numérique", ar: "المكتبة الرقمية", desc: "Accéder aux ressources documentaires et aux sciences islamiques.", descAr: "الوصول إلى المصادر والعلوم الإسلامية." },
+  { href: "/tafsir", icon: "۞", fr: "Tafsir", ar: "التفسير", desc: "Étudier les commentaires du Coran.", descAr: "دراسة تفاسير القرآن الكريم." },
   { href: "/apprentissage", icon: "✧", fr: "Académie d’apprentissage", ar: "أكاديمية التعلم", desc: "Apprendre les lettres arabes, la lecture, le tajwid et les sciences islamiques avec des exercices.", descAr: "تعلم الحروف العربية والقراءة والتجويد والعلوم الإسلامية من خلال التمارين." },
   { href: "/coran", icon: "۞", fr: "Le Saint Coran", ar: "القرآن الكريم", desc: "Découvrir les sourates, les versets, les traductions et les ressources d’étude.", descAr: "اكتشف السور والآيات وترجمات المعاني وموارد الدراسة." },
   { href: "/hadiths", icon: "❖", fr: "Hadiths authentiques", ar: "الأحاديث النبوية", desc: "Étudier les paroles et actes prophétiques avec leurs références.", descAr: "ادرس أقوال النبي ﷺ وأفعاله مع توثيق مصادرها." },
@@ -16,12 +18,14 @@ const cards = [
 
 export default function HomePage() {
   const [arabic, setArabic] = useState(false);
+  const [query, setQuery] = useState("");
+  const filtered = cards.filter(card => [card.fr,card.ar,card.desc,card.descAr].join(" ").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().includes(query.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().trim()));
   useEffect(() => { setArabic(document.documentElement.lang === "ar"); const sync = (event: Event) => setArabic((event as CustomEvent<{ arabic: boolean }>).detail.arabic); window.addEventListener("site-language-change", sync); return () => window.removeEventListener("site-language-change", sync); }, []);
   const title = arabic ? "الإسلام في الأصل" : "L’Islam à l’Origine";
   const intro = arabic ? "العودة إلى المصادر، فهم الإسلام، ونقل العلم بأمانة." : "Revenir aux sources, comprendre l’Islam, transmettre avec connaissance.";
   function toggleArabic() { const next = !arabic; setArabic(next); document.documentElement.lang = next ? "ar" : "fr"; document.documentElement.dir = next ? "rtl" : "ltr"; document.body.classList.toggle("arabic-mode", next); window.dispatchEvent(new CustomEvent("site-language-change", { detail: { arabic: next } })); }
   return (
-    <main>
+    <main className="v2-home" id="main-content">
       <section className="hero">
         <div className="hero-image" role="img" aria-label="La Kaaba dans la Mosquée sacrée de La Mecque" />
         <div className="hero-shade" />
@@ -46,14 +50,16 @@ export default function HomePage() {
             <h2>{arabic ? "اكتشف وتعلّم" : "Explorer et apprendre"}</h2>
             <p>{arabic ? "أبواب منظمة للتعلم والبحث والتأمل." : "Des espaces organisés pour apprendre, rechercher et approfondir."}</p>
           </div>
+          <div className="v2-search"><label htmlFor="module-search">{arabic ? "ابحث في الأقسام" : "Rechercher une rubrique"}</label><input id="module-search" type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={arabic ? "القرآن، الحديث، التفسير…" : "Coran, hadiths, tafsir…"} /><p role="status">{filtered.length} {arabic ? "نتائج" : "rubriques"}</p></div>
           <div className="feature-grid">
-            {cards.map(card => <a className="feature-card" href={card.href} key={card.href}>
+            {filtered.map(card => <a className="feature-card" href={card.href} key={card.href}>
               <span className="feature-icon">{card.icon}</span>
               <h3>{arabic ? card.ar : card.fr}</h3>
               <p>{arabic ? card.descAr : card.desc}</p>
               <span className="card-link">{arabic ? "اكتشف المزيد ←" : "Découvrir la page →"}</span>
             </a>)}
           </div>
+          {filtered.length === 0 && <p>{arabic ? "لا توجد نتائج" : "Aucune rubrique trouvée."}</p>}
         </div>
       </section>
 

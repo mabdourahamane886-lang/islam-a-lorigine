@@ -1,0 +1,2 @@
+import type {MetadataRoute} from "next";
+export default function manifest():MetadataRoute.Manifest{return {name:"L’Islam à l’Origine",short_name:"Islam à l’Origine",start_url:"/",scope:"/",display:"standalone",background_color:"#ffffff",theme_color:"#145c46",lang:"fr",icons:[{src:"/logo-mark.svg",sizes:"any",type:"image/svg+xml"}]}}

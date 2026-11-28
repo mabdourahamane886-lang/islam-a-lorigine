@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./refonte.css";
+import "./refonte-extra.css";
+import MobileNav from "./components/mobile-nav";
 import SiteHeader from "./components/site-header";
 
 export const metadata: Metadata = {
@@ -9,6 +12,7 @@ export const metadata: Metadata = {
   },
   description: "Bibliothèque islamique bilingue : Coran, récitation audio, hadiths référencés, Sîra, sciences islamiques et patrimoine historique.",
   metadataBase: new URL("https://islam-a-lorigine.bickriservice-agency.workers.dev"),
+  manifest: "/manifest.webmanifest",
   icons: { icon: "/logo-mark.svg", shortcut: "/logo-mark.svg", apple: "/logo-mark.svg" },
   openGraph: {
     title: "L’Islam à l’Origine",
@@ -44,6 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <small>© {new Date().getFullYear()} L’Islam à l’Origine. Les contenus doivent être vérifiés et référencés.</small>
           </div>
         </footer>
+        <MobileNav />
       </body>
     </html>
   );
